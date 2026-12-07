@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">Vehicle image unavailable</title>
+  <desc id="desc">A neutral vehicle illustration used when a fleet photo has not been provided.</desc>
+  <rect width="800" height="450" fill="#f5f7fa"/>
+  <path d="M185 282h430l-27-85a42 42 0 0 0-40-29H276a42 42 0 0 0-40 29l-27 85Z" fill="#d9dee5" stroke="#8a9aaa" stroke-width="12" stroke-linejoin="round"/>
+  <path d="m263 197-22 69h318l-22-69a14 14 0 0 0-13-10H276a14 14 0 0 0-13 10Z" fill="#fff"/>
+  <path d="M176 282h448v52a22 22 0 0 1-22 22H198a22 22 0 0 1-22-22v-52Z" fill="#1a2a3a"/>
+  <circle cx="257" cy="352" r="42" fill="#303e4d" stroke="#f5f7fa" stroke-width="12"/>
+  <circle cx="543" cy="352" r="42" fill="#303e4d" stroke="#f5f7fa" stroke-width="12"/>
+  <path d="M190 302h34m366 0h34" stroke="#c9a84c" stroke-width="16" stroke-linecap="round"/>
+</svg>
