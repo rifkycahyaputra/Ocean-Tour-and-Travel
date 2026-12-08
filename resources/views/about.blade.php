@@ -2,10 +2,12 @@
 
 @section('content')
 
+@php($foundingYear = 2018)
+
 <section class="relative h-[70vh] min-h-[520px] flex items-end overflow-hidden">
     <div class="absolute inset-0 z-0">
         <img
-            src="https://images.unsplash.com/photo-1604999565976-8913ad2ddb7c?w=1920&h=900&fit=crop&q=90"
+            src="{{ asset('img/about/coast.webp') }}"
             alt="{{ __('about.hero_badge') }}"
             class="w-full h-full object-cover"
             id="about-hero-img">
@@ -33,15 +35,15 @@
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
 
         <div class="relative h-[520px] reveal">
-            <img src="https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?w=600&h=700&fit=crop&q=85"
-                alt="Bali Journey"
+            <img src="{{ asset('img/about/rice-terraces.webp') }}"
+                alt="{{ __('about.story_photo_alt') }}" loading="lazy" decoding="async"
                 class="absolute left-0 top-0 w-[58%] h-[75%] object-cover shadow-2xl z-10">
-            <img src="https://images.unsplash.com/photo-1591476808544-7a9999edcae8?w=500&h=400&fit=crop&q=85"
-                alt="Team"
+            <img src="{{ asset('img/about/milestone-2018.webp') }}"
+                alt="{{ __('about.milestones.2018.alt') }}" loading="lazy" decoding="async"
                 class="absolute right-0 bottom-0 w-[56%] h-[56%] object-cover shadow-2xl z-10">
             <div class="absolute top-[55%] left-[38%] z-20 bg-[#c9a84c] text-white px-6 py-5 shadow-xl">
-                <div class="font-jakarta text-4xl font-bold leading-none">15+</div>
-                <div class="font-sans text-xs tracking-widest uppercase mt-1 opacity-80">{{ __('about.years_experience') }}</div>
+                <div class="font-jakarta text-4xl font-bold leading-none">{{ $foundingYear }}</div>
+                <div class="font-sans text-xs tracking-widest uppercase mt-1 opacity-80">{{ __('about.founded_label') }}</div>
             </div>
             <div class="absolute -bottom-4 -right-4 w-3/5 h-3/5 border border-[#c9a84c]/20 z-0"></div>
         </div>
@@ -54,7 +56,7 @@
             <div class="w-14 h-px bg-[#c9a84c] mb-8"></div>
 
             <p class="font-sans text-[#4a5a6a] leading-relaxed mb-5">
-                {{ __('about.story_text_1') }}
+                {{ __('about.story_text_1', ['year' => $foundingYear]) }}
             </p>
             <p class="font-sans text-[#4a5a6a] leading-relaxed mb-10">
                 {{ __('about.story_text_2') }}
@@ -94,37 +96,6 @@
                         <p class="font-sans text-[#8a9aaa] text-sm leading-relaxed">{{ __('about.value_3_desc') }}</p>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="bg-[#1a2a3a] py-20 px-8 lg:px-16 overflow-hidden relative">
-    <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <span class="font-jakarta text-white/[0.03] font-bold select-none" style="font-size: clamp(4rem, 15vw, 12rem); white-space: nowrap;">OCEAN TOUR</span>
-    </div>
-
-    <div class="max-w-7xl mx-auto relative">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-0.5">
-            <div class="stat-item text-center py-12 px-6 border border-white/5 hover:border-[#c9a84c]/30 transition-colors duration-500 reveal group">
-                <div class="font-jakarta text-white font-bold mb-2 stat-number" data-target="25000" style="font-size: clamp(2.5rem, 5vw, 4rem);">0</div>
-                <div class="w-8 h-px bg-[#c9a84c] mx-auto mb-3 group-hover:w-16 transition-all duration-500"></div>
-                <div class="font-sans text-[#8a9aaa] text-xs tracking-[0.25em] uppercase">{{ __('about.stats_happy_travelers') }}</div>
-            </div>
-            <div class="stat-item text-center py-12 px-6 border border-white/5 hover:border-[#c9a84c]/30 transition-colors duration-500 reveal group">
-                <div class="font-jakarta text-white font-bold mb-2 stat-number" data-target="80" style="font-size: clamp(2.5rem, 5vw, 4rem);">0</div>
-                <div class="w-8 h-px bg-[#c9a84c] mx-auto mb-3 group-hover:w-16 transition-all duration-500"></div>
-                <div class="font-sans text-[#8a9aaa] text-xs tracking-[0.25em] uppercase">{{ __('about.stats_countries') }}</div>
-            </div>
-            <div class="stat-item text-center py-12 px-6 border border-white/5 hover:border-[#c9a84c]/30 transition-colors duration-500 reveal group">
-                <div class="font-jakarta text-white font-bold mb-2 stat-number" data-target="15" style="font-size: clamp(2.5rem, 5vw, 4rem);">0</div>
-                <div class="w-8 h-px bg-[#c9a84c] mx-auto mb-3 group-hover:w-16 transition-all duration-500"></div>
-                <div class="font-sans text-[#8a9aaa] text-xs tracking-[0.25em] uppercase">{{ __('about.stats_years') }}</div>
-            </div>
-            <div class="stat-item text-center py-12 px-6 border border-white/5 hover:border-[#c9a84c]/30 transition-colors duration-500 reveal group">
-                <div class="font-jakarta text-white font-bold mb-2 stat-number" data-target="98" style="font-size: clamp(2.5rem, 5vw, 4rem);">0</div>
-                <div class="w-8 h-px bg-[#c9a84c] mx-auto mb-3 group-hover:w-16 transition-all duration-500"></div>
-                <div class="font-sans text-[#8a9aaa] text-xs tracking-[0.25em] uppercase">{{ __('about.stats_satisfaction') }}</div>
             </div>
         </div>
     </div>
@@ -323,69 +294,39 @@
     </div>
 </section>
 
-<section class="bg-[#f5f7fa] py-28 px-8 lg:px-16 overflow-hidden">
-    <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-20 reveal">
-            <span class="font-sans text-[#c9a84c] text-xs tracking-[0.3em] uppercase">{{ __('about.milestone_badge') }}</span>
-            <h2 class="font-jakarta text-[#1a2a3a] mt-4 leading-tight" style="font-size: clamp(2.2rem, 5vw, 3.8rem);">
+<section class="bg-[#f5f7fa] px-6 py-20 sm:px-8 lg:px-16 lg:py-28" aria-labelledby="milestones-heading">
+    <div class="mx-auto max-w-5xl">
+        <div class="mb-12 text-center lg:mb-16">
+            <span class="font-sans text-xs uppercase tracking-[0.3em] text-[#8b6914]">{{ __('about.milestone_badge') }}</span>
+            <h2 id="milestones-heading" class="mt-4 font-jakarta leading-tight text-[#1a2a3a]" style="font-size: clamp(2.2rem, 5vw, 3.8rem);">
                 {!! __('about.milestone_title') !!}
             </h2>
         </div>
 
-        <div class="relative">
-            <div class="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-[#1a2a3a]/10 -translate-x-1/2"></div>
+        <ol class="relative mx-auto max-w-xl space-y-10 before:absolute before:inset-y-0 before:left-2 before:w-px before:bg-[#c9a84c]/50 lg:max-w-none lg:space-y-14 lg:before:left-1/2">
+            @foreach ([$foundingYear, 2020, 2022, 2024, 2026] as $year)
+                <li class="relative grid gap-5 pl-8 lg:grid-cols-2 lg:items-center lg:gap-20 lg:pl-0">
+                    <span class="absolute left-0 top-3 size-[17px] rounded-full border-4 border-white bg-[#c9a84c] shadow-sm lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2" aria-hidden="true"></span>
 
-            <div class="space-y-0">
+                    <div @class([
+                        'min-w-0',
+                        'lg:text-right' => $loop->odd,
+                        'lg:col-start-2 lg:row-start-1' => $loop->even,
+                    ])>
+                        <time datetime="{{ $year }}" class="inline-block rounded-sm bg-[#1a2a3a] px-4 py-1.5 font-jakarta text-sm font-bold tracking-wider text-[#e4c873]">{{ $year }}</time>
+                        <h3 class="mt-3 font-jakarta text-xl font-bold text-[#1a2a3a] sm:text-2xl">{{ __("about.milestones.{$year}.title") }}</h3>
+                        <p class="mt-2 font-sans text-sm leading-relaxed text-[#4a5a6a]">{{ __("about.milestones.{$year}.description") }}</p>
+                    </div>
 
-                <div class="timeline-item relative grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 pb-16 reveal">
-                    <div class="lg:text-right lg:pr-16">
-                        <div class="inline-block bg-[#c9a84c] text-white font-jakarta font-bold text-xl px-5 py-2 mb-4">2009</div>
-                        <h3 class="font-jakarta text-[#1a2a3a] text-xl font-bold mb-3">{{ __('about.milestone_2009_title') }}</h3>
-                        <p class="font-sans text-[#8a9aaa] text-sm leading-relaxed">{{ __('about.milestone_2009_desc') }}</p>
-                    </div>
-                    <div class="hidden lg:flex items-start justify-start pl-16 pt-3">
-                        <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-[#c9a84c] border-4 border-white shadow-md mt-3"></div>
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop&q=80" alt="2009" class="w-48 h-28 object-cover opacity-70">
-                    </div>
-                </div>
-
-                <div class="timeline-item relative grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 pb-16 reveal">
-                    <div class="hidden lg:flex items-start justify-end pr-16 pt-3">
-                        <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-[#c9a84c] border-4 border-white shadow-md mt-3"></div>
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=200&fit=crop&q=80" alt="2013" class="w-48 h-28 object-cover opacity-70">
-                    </div>
-                    <div class="lg:pl-16">
-                        <div class="inline-block bg-[#1a2a3a] text-[#c9a84c] font-jakarta font-bold text-xl px-5 py-2 mb-4">2013</div>
-                        <h3 class="font-jakarta text-[#1a2a3a] text-xl font-bold mb-3">{{ __('about.milestone_2013_title') }}</h3>
-                        <p class="font-sans text-[#8a9aaa] text-sm leading-relaxed">{{ __('about.milestone_2013_desc') }}</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item relative grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 pb-16 reveal">
-                    <div class="lg:text-right lg:pr-16">
-                        <div class="inline-block bg-[#c9a84c] text-white font-jakarta font-bold text-xl px-5 py-2 mb-4">2017</div>
-                        <h3 class="font-jakarta text-[#1a2a3a] text-xl font-bold mb-3">{{ __('about.milestone_2017_title') }}</h3>
-                        <p class="font-sans text-[#8a9aaa] text-sm leading-relaxed">{{ __('about.milestone_2017_desc') }}</p>
-                    </div>
-                    <div class="hidden lg:flex items-start justify-start pl-16 pt-3">
-                        <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-[#c9a84c] border-4 border-white shadow-md mt-3"></div>
-                        <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=300&h=200&fit=crop&q=80" alt="2017" class="w-48 h-28 object-cover opacity-70">
-                    </div>
-                </div>
-
-                <div class="timeline-item relative grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 reveal">
-                    <div class="hidden lg:flex items-start justify-end pr-16 pt-3">
-                        <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-[#c9a84c] border-4 border-white shadow-md mt-3"></div>
-                        <img src="https://images.unsplash.com/photo-1596436895285-6c527b6aac1a?w=300&h=200&fit=crop&q=80" alt="2024" class="w-48 h-28 object-cover opacity-70">
-                    </div>
-                    <div class="lg:pl-16">
-                        <div class="inline-block bg-[#1a2a3a] text-[#c9a84c] font-jakarta font-bold text-xl px-5 py-2 mb-4">2024</div>
-                        <h3 class="font-jakarta text-[#1a2a3a] text-xl font-bold mb-3">{{ __('about.milestone_2024_title') }}</h3>
-                        <p class="font-sans text-[#8a9aaa] text-sm leading-relaxed">{{ __('about.milestone_2024_desc') }}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+                    <img src="{{ asset("img/about/milestone-{$year}.webp") }}" alt="{{ __("about.milestones.{$year}.alt") }}"
+                        width="720" height="480" loading="lazy" decoding="async"
+                        @class([
+                            'aspect-[3/2] w-full max-w-sm rounded-xl object-cover shadow-sm',
+                            'lg:col-start-1 lg:row-start-1 lg:justify-self-end' => $loop->even,
+                        ])>
+                </li>
+            @endforeach
+        </ol>
     </div>
 </section>
 
@@ -444,7 +385,7 @@
 
 <section class="relative bg-[#1a2a3a] py-32 px-8 lg:px-16 overflow-hidden">
     <div class="absolute inset-0 z-0">
-        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1920&h=600&fit=crop&q=80"
+        <img src="{{ asset('img/about/coast.webp') }}"
             alt="Bali"
             class="w-full h-full object-cover opacity-10">
     </div>
@@ -500,11 +441,6 @@
         transform: translateY(0);
     }
 
-    /* Stats number accent */
-    .stat-number::after {
-        content: attr(data-suffix);
-    }
-
     /* Team card hover lift */
     .team-card {
         transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
@@ -514,23 +450,6 @@
     .team-card:hover {
         transform: translateY(-6px);
         box-shadow: 0 20px 60px rgba(26, 42, 58, 0.12);
-    }
-
-    /* Timeline dots pulse */
-    .timeline-item:last-child .absolute.w-4.h-4 {
-        animation: dotPulse 2s ease-in-out infinite;
-    }
-
-    @keyframes dotPulse {
-
-        0%,
-        100% {
-            box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.4);
-        }
-
-        50% {
-            box-shadow: 0 0 0 8px rgba(201, 168, 76, 0);
-        }
     }
 
     /* Award card text transition fix */
@@ -568,36 +487,6 @@
         });
     }
 
-    // Animated stat counters
-    const statNumbers = document.querySelectorAll('.stat-number');
-    const countObs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const el = entry.target;
-                const target = parseInt(el.dataset.target);
-                const duration = 1800;
-                const step = target / (duration / 16);
-                let current = 0;
-
-                const timer = setInterval(() => {
-                    current += step;
-                    if (current >= target) {
-                        current = target;
-                        clearInterval(timer);
-                    }
-                    const display = target >= 1000 ?
-                        (current >= 1000 ? Math.floor(current / 1000) + 'K' : Math.floor(current).toLocaleString()) :
-                        Math.floor(current);
-                    el.textContent = display;
-                }, 16);
-
-                countObs.unobserve(el);
-            }
-        });
-    }, {
-        threshold: 0.5
-    });
-    statNumbers.forEach(el => countObs.observe(el));
 </script>
 
 @endsection

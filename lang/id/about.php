@@ -9,23 +9,18 @@ return [
     // Our Story Section
     'story_badge' => 'Kisah Kami',
     'story_title' => 'Lahir dari Cinta<br><em class="text-[#c9a84c]">Terhadap Indonesia</em>',
-    'story_text_1' => 'Ocean Tour & Travel berdiri pada tahun 2009, berawal dari sebuah mimpi sederhana — menghadirkan pengalaman wisata terbaik Indonesia kepada dunia. Dimulai dari satu armada dan dua orang pemandu, kini kami telah berkembang menjadi salah satu agen perjalanan terpercaya di Bali.',
-    'story_text_2' => 'Lebih dari 25.000 wisatawan dari 80+ negara telah mempercayakan perjalanan mereka kepada kami. Setiap perjalanan, setiap destinasi, setiap momen — kami hadirkan dengan sepenuh hati, melampaui ekspektasi, menciptakan kenangan abadi.',
-    'years_experience' => 'Tahun Pengalaman',
+    'story_text_1' => 'Ocean Tour & Travel berdiri pada tahun :year dengan visi menghadirkan perjalanan yang nyaman, menyenangkan, dan berkesan.',
+    'story_text_2' => 'Kami membantu pelanggan merencanakan perjalanan di Indonesia melalui pilihan paket wisata, transportasi, dan private trip sesuai kebutuhan mereka.',
+    'founded_label' => 'Didirikan',
+    'story_photo_alt' => 'Jalur di tengah terasering sawah',
 
     // Values Section
     'value_1_title' => 'Passion-Driven',
     'value_1_desc' => 'Setiap layanan kami didorong oleh kecintaan murni terhadap pariwisata Indonesia.',
     'value_2_title' => 'Trust & Safety First',
-    'value_2_desc' => 'Berizin resmi, terasuransi penuh, dan dipercaya ribuan wisatawan mancanegara.',
+    'value_2_desc' => 'Kami mengutamakan keamanan dan kenyamanan dalam merencanakan setiap perjalanan.',
     'value_3_title' => 'Premium Experience',
     'value_3_desc' => 'Standar layanan premium yang tak pernah kami kompromikan di setiap perjalanan.',
-
-    // Stats Section
-    'stats_happy_travelers' => 'Happy Travelers',
-    'stats_countries' => 'Negara Asal',
-    'stats_years' => 'Tahun Berpengalaman',
-    'stats_satisfaction' => '% Kepuasan',
 
     // Vision & Mission Section
     'vision_mission_badge' => 'Tujuan Kami',
@@ -72,17 +67,33 @@ return [
     'milestone_badge' => 'Perjalanan Waktu',
     'milestone_title' => 'Milestone <em class="text-[#c9a84c]">Kami</em>',
 
-    'milestone_2009_title' => 'Awal Mula',
-    'milestone_2009_desc' => 'Ocean Tour & Travel resmi berdiri dengan satu armada kendaraan dan dua pemandu lokal berdedikasi di Denpasar, Bali.',
-
-    'milestone_2013_title' => 'Ekspansi Armada',
-    'milestone_2013_desc' => 'Mengembangkan armada hingga 12 kendaraan premium dan memperluas jangkauan ke destinasi Lombok dan Gili Islands.',
-
-    'milestone_2017_title' => '10.000 Traveler',
-    'milestone_2017_desc' => 'Pencapaian bersejarah: 10.000 wisatawan dari 50 negara telah mempercayakan perjalanan mereka kepada kami.',
-
-    'milestone_2024_title' => 'Era Digital & Beyond',
-    'milestone_2024_desc' => 'Meluncurkan platform digital terbaru dan melewati 25.000 wisatawan puas dari lebih 80 negara di seluruh dunia.',
+    'milestones' => [
+        2018 => [
+            'title' => 'Awal Perjalanan',
+            'description' => 'Ocean Tour & Travel didirikan dengan visi menghadirkan pengalaman perjalanan yang nyaman, menyenangkan, dan berkesan bagi setiap pelanggan.',
+            'alt' => 'Pesisir Bali saat matahari terbit',
+        ],
+        2020 => [
+            'title' => 'Adaptasi & Pengembangan',
+            'description' => 'Beradaptasi dengan perubahan industri pariwisata serta berfokus pada pengembangan layanan perjalanan yang lebih fleksibel dan personal.',
+            'alt' => 'Peta pesisir dan catatan rute perjalanan',
+        ],
+        2022 => [
+            'title' => 'Pengembangan Layanan',
+            'description' => 'Mengembangkan pilihan paket wisata, layanan transportasi, dan private trip untuk memenuhi berbagai kebutuhan perjalanan pelanggan.',
+            'alt' => 'Kendaraan penumpang di jalan pesisir',
+        ],
+        2024 => [
+            'title' => 'Transformasi Digital',
+            'description' => 'Mulai mengembangkan layanan berbasis digital untuk mempermudah pelanggan dalam mencari informasi, berkonsultasi, dan merencanakan perjalanan.',
+            'alt' => 'Laptop dan catatan rencana perjalanan',
+        ],
+        2026 => [
+            'title' => 'Terus Bertumbuh',
+            'description' => 'Mengembangkan platform Ocean Tour & Travel dengan informasi paket wisata, layanan transportasi, serta sistem testimoni pelanggan yang lebih interaktif dan transparan.',
+            'alt' => 'Ponsel yang menampilkan ilustrasi platform wisata',
+        ],
+    ],
 
     // Awards & Certifications Section
     'awards_badge' => 'Kepercayaan & Pengakuan',

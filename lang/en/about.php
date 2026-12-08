@@ -9,23 +9,18 @@ return [
     // Our Story Section
     'story_badge' => 'Our Story',
     'story_title' => 'Born from Love<br><em class="text-[#c9a84c]">for Indonesia</em>',
-    'story_text_1' => 'Ocean Tour & Travel was established in 2009, starting from a simple dream — to bring Indonesia\'s best travel experiences to the world. Beginning with one vehicle and two guides, we have now grown into one of the most trusted travel agencies in Bali.',
-    'story_text_2' => 'More than 25,000 travelers from 80+ countries have entrusted their journeys to us. Every trip, every destination, every moment — we deliver wholeheartedly, exceeding expectations, creating lasting memories.',
-    'years_experience' => 'Years Experience',
+    'story_text_1' => 'Ocean Tour & Travel was founded in :year with a vision to make every journey comfortable, enjoyable, and memorable.',
+    'story_text_2' => 'We help travelers plan trips across Indonesia with tour packages, transportation, and private trips tailored to their needs.',
+    'founded_label' => 'Founded',
+    'story_photo_alt' => 'Path through terraced rice fields',
 
     // Values Section
     'value_1_title' => 'Passion-Driven',
     'value_1_desc' => 'Every service is driven by pure love for Indonesian tourism.',
     'value_2_title' => 'Trust & Safety First',
-    'value_2_desc' => 'Officially licensed, fully insured, and trusted by thousands of international travelers.',
+    'value_2_desc' => 'We prioritize safety and comfort when planning every journey.',
     'value_3_title' => 'Premium Experience',
     'value_3_desc' => 'Premium service standards that we never compromise on any journey.',
-
-    // Stats Section
-    'stats_happy_travelers' => 'Happy Travelers',
-    'stats_countries' => 'Countries',
-    'stats_years' => 'Years Experience',
-    'stats_satisfaction' => '% Satisfaction',
 
     // Vision & Mission Section
     'vision_mission_badge' => 'Our Purpose',
@@ -72,17 +67,33 @@ return [
     'milestone_badge' => 'Our Journey',
     'milestone_title' => 'Our <em class="text-[#c9a84c]">Milestones</em>',
 
-    'milestone_2009_title' => 'The Beginning',
-    'milestone_2009_desc' => 'Ocean Tour & Travel officially established with one vehicle and two dedicated local guides in Denpasar, Bali.',
-
-    'milestone_2013_title' => 'Fleet Expansion',
-    'milestone_2013_desc' => 'Expanded fleet to 12 premium vehicles and extended reach to Lombok and Gili Islands.',
-
-    'milestone_2017_title' => '10,000 Travelers',
-    'milestone_2017_desc' => 'Historic milestone: 10,000 travelers from 50 countries have trusted their journeys to us.',
-
-    'milestone_2024_title' => 'Digital Era & Beyond',
-    'milestone_2024_desc' => 'Launched the latest digital platform and surpassed 25,000 satisfied travelers from over 80 countries worldwide.',
+    'milestones' => [
+        2018 => [
+            'title' => 'The Journey Begins',
+            'description' => 'Ocean Tour & Travel was founded with a vision to make travel comfortable, enjoyable, and memorable for every customer.',
+            'alt' => 'Bali coastline at sunrise',
+        ],
+        2020 => [
+            'title' => 'Adapting & Evolving',
+            'description' => 'We adapted to changes in the tourism industry and focused on developing more flexible and personalized travel services.',
+            'alt' => 'Coastal map and travel route notes',
+        ],
+        2022 => [
+            'title' => 'Expanding Our Services',
+            'description' => 'We developed more tour packages, transportation options, and private trips to meet different travel needs.',
+            'alt' => 'Passenger vehicle on a coastal road',
+        ],
+        2024 => [
+            'title' => 'Digital Transformation',
+            'description' => 'We began developing digital services to make it easier for travelers to find information, ask for advice, and plan their trips.',
+            'alt' => 'Laptop and travel planning notes',
+        ],
+        2026 => [
+            'title' => 'Continuing to Grow',
+            'description' => 'We are developing the Ocean Tour & Travel platform with tour and transportation information and a more interactive, transparent customer review system.',
+            'alt' => 'Phone showing an illustrative travel platform',
+        ],
+    ],
 
     // Awards & Certifications Section
     'awards_badge' => 'Trust & Recognition',
