@@ -335,6 +335,9 @@
                 @endif
 
                 {{-- REVIEWS --}}
+                <div class="mb-4 flex justify-end">
+                    <a href="{{ route('tours.reviews', ['locale' => request()->route('locale'), 'slug' => $tour->slug]) }}" class="inline-flex items-center gap-2 border-b border-[#c9a84c] pb-1 font-sans text-xs font-semibold tracking-wide text-[#755d27] hover:text-[#1a2a3a]">{{ app()->getLocale() === 'en' ? 'Browse all reviews and media' : 'Lihat semua ulasan dan media' }} <span aria-hidden="true">→</span></a>
+                </div>
                 @if($reviews->count())
                 <div class="reveal-up">
                     <div class="flex items-center gap-4 mb-7">

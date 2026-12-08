@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CustomerReviewLinkController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\TourController as AdminTourController;
@@ -7,6 +8,7 @@ use App\Http\Controllers\Admin\TourGalleryController as AdminTourGalleryControll
 use App\Http\Controllers\Admin\TourItineraryController as AdminTourItineraryController;
 use App\Http\Controllers\Admin\TransportController as AdminTransportController;
 use App\Http\Controllers\ClientSideController;
+use App\Http\Controllers\CustomerReviewController;
 use App\Http\Controllers\IT\AuditLogController as ITAuditLogController;
 use App\Http\Controllers\IT\DashboardController as ITDashboardController;
 use App\Http\Controllers\IT\UserManagementController as ITUserManagementController;
@@ -23,6 +25,19 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [LocalizationPreferenceController::class, 'redirectRoot'])->name('root');
+
+Route::get('/review/success', [CustomerReviewController::class, 'success'])->name('customer-reviews.success');
+Route::get('/review/{token}', [CustomerReviewController::class, 'create'])
+    ->where('token', '[A-Za-z0-9_-]{43}')
+    ->middleware('throttle:30,1')
+    ->name('customer-reviews.create');
+Route::post('/review/{token}', [CustomerReviewController::class, 'store'])
+    ->where('token', '[A-Za-z0-9_-]{43}')
+    ->middleware('throttle:5,1,customer-review-submit:')
+    ->name('customer-reviews.store');
+Route::post('/customer-reviews/{review}/helpful', [CustomerReviewController::class, 'helpful'])
+    ->middleware('throttle:30,1')
+    ->name('customer-reviews.helpful');
 
 /*
 |--------------------------------------------------------------------------
@@ -43,6 +58,7 @@ Route::prefix('{locale}')
 
         Route::get('/tours', [TourController::class, 'index'])->name('tours.index');
         Route::get('/tours/filter', [TourController::class, 'filter'])->name('tours.filter');
+        Route::get('/tours/{slug}/reviews', [CustomerReviewController::class, 'index'])->name('tours.reviews');
         Route::post('/tours/{tourId}/booking', [WhatsAppBookingController::class, 'store'])
             ->whereNumber('tourId')
             ->name('tours.booking.whatsapp');
@@ -84,8 +100,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
     Route::get('/reviews/{review}', [AdminReviewController::class, 'show'])->name('reviews.show');
     Route::patch('/reviews/{review}/approval', [AdminReviewController::class, 'updateApproval'])->name('reviews.approval');
+    Route::delete('/reviews/{review}/media/{media}', [AdminReviewController::class, 'destroyMedia'])->name('reviews.media.destroy');
     Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');
     Route::patch('/tours/{tour}/status', [AdminTourController::class, 'updateStatus'])->name('tours.status');
+    Route::post('/tours/{tour}/review-links', [CustomerReviewLinkController::class, 'store'])->middleware('throttle:10,1')->name('tours.review-links.store');
     Route::get('/tours/{tour}/pricing', [AdminTourController::class, 'editPricing'])->name('tours.pricing.edit');
     Route::put('/tours/{tour}/pricing', [AdminTourController::class, 'updatePricing'])->name('tours.pricing.update');
     Route::get('/tours/{tour}/itinerary', [AdminTourItineraryController::class, 'index'])->name('tours.itinerary.index');

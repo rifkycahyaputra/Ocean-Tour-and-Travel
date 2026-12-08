@@ -20,6 +20,18 @@
         <div role="status" class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{{ session('status') }}</div>
     @endif
 
+    @if (session('reviewLinkUrl'))
+        <section class="rounded-xl border border-[#c9a84c]/30 bg-[#fffdf6] p-4 sm:p-5">
+            <p class="text-sm font-semibold text-[#1a2a3a]">Review link for {{ session('reviewLinkTourName') }}</p>
+            <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+                <input id="new-review-link" type="text" readonly value="{{ session('reviewLinkUrl') }}" class="min-w-0 flex-1 rounded-lg border border-[#d9dee5] bg-white px-3 py-2.5 text-sm text-[#1a2a3a]">
+                <button type="button" data-copy-review-link class="rounded-lg bg-[#1a2a3a] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#243c54]">Copy Link</button>
+            </div>
+            <p id="review-link-toast" role="status" aria-live="polite" class="mt-2 hidden text-sm text-emerald-700">Link copied.</p>
+            <p class="mt-2 text-xs text-[#1a2a3a]/60">This link can submit one review. Anyone with the link can use it.</p>
+        </section>
+    @endif
+
     @error('delete')
         <div role="alert" class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ $message }}</div>
     @enderror
@@ -91,6 +103,10 @@
                                 </td>
                                 <td class="px-5 py-4">
                                     <div class="flex justify-end gap-2">
+                                        <form method="POST" action="{{ route('admin.tours.review-links.store', $tour) }}">
+                                            @csrf
+                                            <button type="submit" class="whitespace-nowrap rounded-md border border-[#c9a84c] px-3 py-1.5 text-xs font-medium text-[#8a6b20] hover:bg-[#c9a84c]/10">Link Testimoni</button>
+                                        </form>
                                         <a href="{{ route('admin.tours.pricing.edit', $tour) }}" class="rounded-md border border-[#c9a84c] px-3 py-1.5 text-xs font-medium text-[#8a6b20] hover:bg-[#c9a84c]/10">Harga</a>
                                         <a href="{{ route('admin.tours.itinerary.index', $tour) }}" class="rounded-md border border-[#d9dee5] px-3 py-1.5 text-xs font-medium text-[#1a2a3a] hover:bg-gray-50">Itinerary</a>
                                         <a href="{{ route('admin.tours.gallery.index', $tour) }}" class="rounded-md border border-[#d9dee5] px-3 py-1.5 text-xs font-medium text-[#1a2a3a] hover:bg-gray-50">Gallery</a>
@@ -122,4 +138,21 @@
         @endif
     </div>
 </div>
+
+@if (session('reviewLinkUrl'))
+    <script>
+        document.querySelector('[data-copy-review-link]')?.addEventListener('click', async () => {
+            const link = document.getElementById('new-review-link');
+            const toast = document.getElementById('review-link-toast');
+            try {
+                await navigator.clipboard.writeText(link.value);
+            } catch (error) {
+                link.select();
+                document.execCommand('copy');
+            }
+            toast.classList.remove('hidden');
+            window.setTimeout(() => toast.classList.add('hidden'), 3000);
+        });
+    </script>
+@endif
 @endsection

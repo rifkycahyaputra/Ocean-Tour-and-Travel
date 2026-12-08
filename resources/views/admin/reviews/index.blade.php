@@ -10,6 +10,12 @@
         <p class="mt-1 text-sm text-[#1a2a3a]/55">Tinjau, publikasikan, atau hapus review pelanggan.</p>
     </div>
 
+    @if ($newReviewsCount > 0)
+        <div role="status" class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <span class="font-semibold">{{ $newReviewsCount }} review baru.</span> Review masuk dan langsung dipublikasikan.
+        </div>
+    @endif
+
     @if ($errors->any())
         <div role="alert" class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             <ul class="list-inside list-disc space-y-1">
@@ -18,7 +24,7 @@
         </div>
     @endif
 
-    <form method="GET" action="{{ route('admin.reviews.index') }}" class="grid grid-cols-1 gap-3 rounded-xl border border-[#e5e7eb] bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
+    <form method="GET" action="{{ route('admin.reviews.index') }}" class="grid grid-cols-1 gap-3 rounded-xl border border-[#e5e7eb] bg-white p-4 sm:grid-cols-2 lg:grid-cols-6">
         <label class="sr-only" for="review-search">Cari nama reviewer atau komentar</label>
         <input id="review-search" name="q" type="search" value="{{ $filters['q'] }}" placeholder="Nama reviewer atau komentar"
             class="min-w-0 rounded-lg border border-[#d9dee5] px-3 py-2.5 text-sm focus:border-[#c9a84c] focus:outline-none focus:ring-2 focus:ring-[#c9a84c]/20">
@@ -42,6 +48,12 @@
             <option value="approved" @selected($filters['status'] === 'approved')>Dipublikasikan</option>
             <option value="pending" @selected($filters['status'] === 'pending')>Menunggu moderasi</option>
         </select>
+        <label class="sr-only" for="review-media">Filter media</label>
+        <select id="review-media" name="media" class="rounded-lg border border-[#d9dee5] px-3 py-2.5 text-sm text-[#1a2a3a]">
+            <option value="">Semua media</option>
+            <option value="photos" @selected($filters['media'] === 'photos')>Dengan foto</option>
+            <option value="videos" @selected($filters['media'] === 'videos')>Dengan video</option>
+        </select>
         <div class="flex gap-2">
             <button type="submit" class="flex-1 rounded-lg bg-[#1a2a3a] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#243c54]">Terapkan</button>
             @if (collect($filters)->contains(fn ($value) => $value !== '' && $value !== null))
@@ -59,13 +71,14 @@
             </div>
         @else
             <div class="overflow-x-auto">
-                <table class="w-full min-w-[850px] text-left">
+                <table class="w-full min-w-[950px] text-left">
                     <thead class="bg-[#f8f9fb] text-xs uppercase tracking-wide text-[#1a2a3a]/55">
                         <tr>
                             <th class="px-5 py-4 font-semibold">Reviewer</th>
                             <th class="px-5 py-4 font-semibold">Tour</th>
                             <th class="px-5 py-4 font-semibold">Rating</th>
                             <th class="px-5 py-4 font-semibold">Komentar</th>
+                            <th class="px-5 py-4 font-semibold">Media</th>
                             <th class="px-5 py-4 font-semibold">Status</th>
                             <th class="px-5 py-4 font-semibold">Tanggal</th>
                             <th class="px-5 py-4 text-right font-semibold">Aksi</th>
@@ -74,13 +87,14 @@
                     <tbody class="divide-y divide-[#edf0f3]">
                         @foreach ($reviews as $review)
                             <tr class="align-top text-sm">
-                                <td class="px-5 py-4 font-medium text-[#1a2a3a]">{{ $review->customer?->name ?? 'Pelanggan tidak tersedia' }}</td>
+                                <td class="px-5 py-4 font-medium text-[#1a2a3a]">{{ $review->customer?->name ?? 'Pelanggan tidak tersedia' }}<span class="mt-1 block text-xs font-normal text-[#1a2a3a]/50">{{ $review->customer?->country }}</span></td>
                                 <td class="px-5 py-4 text-[#1a2a3a]/70">{{ $review->tour?->name ?? 'Tour tidak tersedia' }}</td>
                                 <td class="whitespace-nowrap px-5 py-4" aria-label="{{ $review->rating }} dari 5 bintang">
                                     <span class="text-[#c9a84c]">{{ str_repeat('★', max(0, min(5, $review->rating))) }}</span><span class="text-[#d9dee5]">{{ str_repeat('★', 5 - max(0, min(5, $review->rating))) }}</span>
                                     <span class="ml-1 text-xs text-[#1a2a3a]/55">{{ $review->rating }}/5</span>
                                 </td>
                                 <td class="max-w-xs px-5 py-4 text-[#1a2a3a]/65">{{ $review->comment ? \Illuminate\Support\Str::limit($review->comment, 120) : 'Tanpa komentar.' }}</td>
+                                <td class="px-5 py-4 text-xs text-[#1a2a3a]/65">{{ $review->media_count }}</td>
                                 <td class="px-5 py-4">
                                     @if ($review->is_approved)
                                         <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">Dipublikasikan</span>

@@ -154,7 +154,7 @@ it('preserves filters in pagination links', function (): void {
             'page' => 2,
         ]))
         ->assertOk()
-        ->assertSee('Pagination Reviewer 1</td>', false)
+        ->assertSee('Pagination Reviewer 1')
         ->assertSee('tour_id='.$tour->id, false)
         ->assertSee('rating=5', false)
         ->assertSee('status=approved', false);

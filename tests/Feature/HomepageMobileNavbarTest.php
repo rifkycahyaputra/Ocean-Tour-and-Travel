@@ -1,5 +1,9 @@
 <?php
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
 it('renders only the dedicated topbar on mobile and keeps the desktop navbar at large breakpoints', function (): void {
     $this->get(route('home', ['locale' => 'id']))
         ->assertOk()

@@ -430,78 +430,21 @@
 {{-- ============================================================ --}}
 {{-- TESTIMONIALS --}}
 {{-- ============================================================ --}}
-<section class="bg-white py-28 px-8 lg:px-16">
-    <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-16 reveal">
+<section class="bg-white px-8 py-28 lg:px-16" aria-labelledby="home-testimonials-title">
+    <div class="mx-auto max-w-7xl">
+        <div class="mb-12 text-center">
             <span class="font-sans text-[#c9a84c] text-xs tracking-[0.3em] uppercase">{{ __('home.testimonial_badge') }}</span>
-            <h2 class="font-jakarta text-[#1a2a3a] mt-4 leading-tight" style="font-size: clamp(2.5rem, 5vw, 4rem);">
+            <h2 id="home-testimonials-title" class="font-jakarta text-[#1a2a3a] mt-4 leading-tight" style="font-size: clamp(2.5rem, 5vw, 4rem);">
                 {!! __('home.testimonial_title') !!}
             </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-0.5 reveal">
-            {{-- Testimonial 1 --}}
-            <div class="testimonial-card bg-[#f5f7fa] p-9 hover:bg-white transition-colors duration-300 group border-b-2 border-transparent hover:border-[#c9a84c] shadow-sm">
-                <div class="flex gap-1 mb-6">
-                    @for($i = 0; $i < 5; $i++)
-                        <svg class="w-4 h-4 text-[#c9a84c] fill-current" viewBox="0 0 20 20">
-                        <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                        </svg>
-                        @endfor
-                </div>
-                <p class="font-jakarta text-[#4a5a6a] text-xl italic leading-relaxed mb-8">
-                    {{ __('home.testimonial_1_text') }}
-                </p>
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 bg-gradient-to-br from-[#c9a84c] to-[#8b6914] flex items-center justify-center font-sans text-white font-bold text-sm">S</div>
-                    <div>
-                        <p class="font-sans text-[#1a2a3a] text-sm font-medium">{{ __('home.testimonial_1_name') }}</p>
-                        <p class="font-sans text-[#8a9aaa] text-xs tracking-widest uppercase">{{ __('home.testimonial_1_country') }}</p>
-                    </div>
-                </div>
-            </div>
+        @include('customer-reviews.public-cards', ['preview' => true])
 
-            {{-- Testimonial 2 --}}
-            <div class="testimonial-card bg-[#f5f7fa] p-9 hover:bg-white transition-colors duration-300 group border-b-2 border-transparent hover:border-[#c9a84c] shadow-sm">
-                <div class="flex gap-1 mb-6">
-                    @for($i = 0; $i < 5; $i++)
-                        <svg class="w-4 h-4 text-[#c9a84c] fill-current" viewBox="0 0 20 20">
-                        <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                        </svg>
-                        @endfor
-                </div>
-                <p class="font-jakarta text-[#4a5a6a] text-xl italic leading-relaxed mb-8">
-                    {{ __('home.testimonial_2_text') }}
-                </p>
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-800 flex items-center justify-center font-sans text-white font-bold text-sm">T</div>
-                    <div>
-                        <p class="font-sans text-[#1a2a3a] text-sm font-medium">{{ __('home.testimonial_2_name') }}</p>
-                        <p class="font-sans text-[#8a9aaa] text-xs tracking-widest uppercase">{{ __('home.testimonial_2_country') }}</p>
-                    </div>
-                </div>
-            </div>
-
-            {{-- Testimonial 3 --}}
-            <div class="testimonial-card bg-[#f5f7fa] p-9 hover:bg-white transition-colors duration-300 group border-b-2 border-transparent hover:border-[#c9a84c] shadow-sm">
-                <div class="flex gap-1 mb-6">
-                    @for($i = 0; $i < 5; $i++)
-                        <svg class="w-4 h-4 text-[#c9a84c] fill-current" viewBox="0 0 20 20">
-                        <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                        </svg>
-                        @endfor
-                </div>
-                <p class="font-jakarta text-[#4a5a6a] text-xl italic leading-relaxed mb-8">
-                    {{ __('home.testimonial_3_text') }}
-                </p>
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-800 flex items-center justify-center font-sans text-white font-bold text-sm">E</div>
-                    <div>
-                        <p class="font-sans text-[#1a2a3a] text-sm font-medium">{{ __('home.testimonial_3_name') }}</p>
-                        <p class="font-sans text-[#8a9aaa] text-xs tracking-widest uppercase">{{ __('home.testimonial_3_country') }}</p>
-                    </div>
-                </div>
-            </div>
+        <div class="mt-9 text-center">
+            <a href="{{ route('testimonial') }}" class="inline-flex items-center gap-3 border border-[#c9a84c] px-6 py-3 font-sans text-sm font-semibold text-[#1a2a3a] transition-colors hover:bg-[#1a2a3a] hover:text-white">
+                {{ __('reviews.view_all') }} <span aria-hidden="true">?</span>
+            </a>
         </div>
     </div>
 </section>

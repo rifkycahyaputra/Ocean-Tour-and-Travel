@@ -29,6 +29,7 @@ class DashboardController extends Controller
             'totalReviews' => (int) $reviewMetrics->total,
             'approvedReviews' => (int) $reviewMetrics->approved,
             'pendingReviews' => (int) $reviewMetrics->pending,
+            'newCustomerReviewsCount' => Review::query()->whereNull('admin_seen_at')->count(),
             'averageReviewRating' => $reviewMetrics->average_approved_rating,
             'recentTours' => Tour::query()
                 ->select(['id', 'name', 'slug', 'destination', 'is_active', 'created_at'])

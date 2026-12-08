@@ -1,7 +1,10 @@
 <?php
 
 use App\Services\GeoIpService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
+
+uses(RefreshDatabase::class);
 
 it('redirects the root to the Indonesian storefront for visitors detected in Indonesia', function (): void {
     $this->mock(GeoIpService::class)

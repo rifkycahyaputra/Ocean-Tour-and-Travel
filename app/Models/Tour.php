@@ -88,6 +88,11 @@ class Tour extends Model
         return $this->hasMany(Review::class);
     }
 
+    public function customerReviewLinks(): HasMany
+    {
+        return $this->hasMany(CustomerReviewLink::class);
+    }
+
     public function prices(): HasMany
     {
         return $this->hasMany(TourPrice::class);

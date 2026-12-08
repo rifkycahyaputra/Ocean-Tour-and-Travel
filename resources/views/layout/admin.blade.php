@@ -52,7 +52,10 @@
                 <a href="{{ route('admin.reviews.index') }}"
                     class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-[0.85rem] font-medium transition-colors {{ request()->routeIs('admin.reviews.*') ? 'bg-[#c9a84c]/15 text-[#c9a84c]' : 'text-white/70 hover:bg-white/5 hover:text-white' }}">
                     <i class="fa-solid fa-star w-4"></i>
-                    Testimoni
+                    <span class="flex-1">Testimoni</span>
+                    @if (($newCustomerReviewsCount ?? $newReviewsCount ?? 0) > 0)
+                        <span class="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-white">{{ min($newCustomerReviewsCount ?? $newReviewsCount, 99) }}</span>
+                    @endif
                 </a>
 
                 <a href="{{ route('admin.transports.index') }}"

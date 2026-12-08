@@ -104,15 +104,6 @@ return [
     // Testimonials Section
     'testimonial_badge' => 'Testimoni',
     'testimonial_title' => 'Cerita Para <em class="text-[#c9a84c]">Traveler</em>',
-    'testimonial_1_text' => '"Amazing experience! The tour guides were knowledgeable and friendly. Highly recommend Ocean Tour for Bali adventures!"',
-    'testimonial_1_name' => 'Sarah Johnson',
-    'testimonial_1_country' => 'United States',
-    'testimonial_2_text' => '"We booked the Hiace for our group of 12. The vehicle was spotless and the Lombok tour was perfectly organized!"',
-    'testimonial_2_name' => 'Tanaka Hiroshi',
-    'testimonial_2_country' => 'Japan',
-    'testimonial_3_text' => '"Excellent service from start to finish. The tour package for our family was perfect. Will definitely use again!"',
-    'testimonial_3_name' => 'Emma Wilson',
-    'testimonial_3_country' => 'Australia',
 
     // CTA Section
     'cta_badge' => 'Mulai Petualangan',

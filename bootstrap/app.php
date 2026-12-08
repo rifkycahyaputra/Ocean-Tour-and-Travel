@@ -3,6 +3,7 @@
 use App\Http\Middleware\EnsureIsAdmin;
 use App\Http\Middleware\EnsureIsIT;
 use App\Http\Middleware\Localization;
+use App\Http\Middleware\TraceCustomerReviewSubmission;
 use App\Services\RoleLandingPage;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prepend(TraceCustomerReviewSubmission::class);
         // Tambahkan middleware localization ke grup 'web'
         $middleware->web(append: [
             Localization::class,
